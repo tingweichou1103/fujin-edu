@@ -3,43 +3,93 @@
     var elements = document.querySelectorAll(".scroll-anim");
     if (!elements.length) return;
 
+    function reveal(el) {
+      if (el.dataset.saDone === "1") return;
+      el.dataset.saDone = "1";
+      el.classList.remove("sa-pending");
+      var animClass = el.getAttribute("data-anim") || "animate__fadeInUp";
+      var delay = el.getAttribute("data-delay");
+      if (delay) {
+        el.style.animationDelay = delay;
+      }
+      el.classList.add("animate__animated", animClass);
+      el.style.opacity = "1";
+    }
+
     if (!("IntersectionObserver" in window)) {
-      // Fallback for older browsers
       elements.forEach(function (el) {
+        el.classList.remove("sa-pending");
         el.style.opacity = "1";
       });
+      initStatCounters();
       return;
     }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
 
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          var el = entry.target;
-          var animClass = el.getAttribute("data-anim") || "animate__fadeInUp";
-          var delay = el.getAttribute("data-delay");
-          if (delay) {
-            el.style.animationDelay = delay;
-          }
-          el.classList.add("animate__animated", animClass);
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+
+    elements.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh + 60) {
+        // 已在首屏可視範圍內：直接播放進場動畫，不先隱藏
+        reveal(el);
+      } else {
+        // 尚在畫面下方：標記待觸發並交由 IntersectionObserver 偵測
+        el.classList.add("sa-pending");
+        observer.observe(el);
+      }
+    });
+
+    // 捲動時補漏檢查（避免超高區塊或部分行動瀏覽器未觸發 IntersectionObserver）
+    var scrollCheckTimer = null;
+    function checkVisibleOnScroll() {
+      var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var remaining = 0;
+      elements.forEach(function (el) {
+        if (el.dataset.saDone === "1") return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < curVh + 100) {
+          reveal(el);
+          observer.unobserve(el);
+        } else {
+          remaining++;
+        }
+      });
+      if (remaining === 0) {
+        window.removeEventListener("scroll", onScroll);
+      }
+    }
+
+    function onScroll() {
+      if (scrollCheckTimer) return;
+      scrollCheckTimer = setTimeout(function () {
+        scrollCheckTimer = null;
+        checkVisibleOnScroll();
+      }, 120);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // 安全備援：1.5 秒後確保任何未被觸發的元素皆恢復可見，絕不殘留空白
+    setTimeout(function () {
+      elements.forEach(function (el) {
+        if (el.dataset.saDone !== "1") {
+          el.classList.remove("sa-pending");
           el.style.opacity = "1";
+          el.dataset.saDone = "1";
           observer.unobserve(el);
         }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px 50px 0px" });
-
-    elements.forEach(function (el) {
-      observer.observe(el);
-    });
-
-    // Safety fallback: Ensure all elements become visible after 2 seconds
-    // in case of any network delay, CDN script blocking, or browser edge case.
-    setTimeout(function () {
-      elements.forEach(function (el) {
-        if (getComputedStyle(el).opacity === "0") {
-          el.style.opacity = "1";
-        }
-      });
-    }, 2000);
+      window.removeEventListener("scroll", onScroll);
+    }, 1500);
 
     initStatCounters();
   }
