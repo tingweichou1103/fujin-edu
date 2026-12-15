@@ -44,7 +44,7 @@
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span class="foot-mark">富錦文教 Fujin Academy</span>
+    <span class="foot-mark">富錦文教 FuJin Academy</span>
     <span>Copyright © 2026 富錦文教有限公司 All Rights Reserved.</span>
   </div>
 </footer>`;
