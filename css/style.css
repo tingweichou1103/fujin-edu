@@ -310,7 +310,7 @@ img {
   line-height: 1.85;
   max-width: 960px;
   margin: 0;
-  text-align: justify;
+  text-align: left;
 }
 
 .ph-sub b {
@@ -565,9 +565,8 @@ main {
   font-size: 16px;
   line-height: 1.95;
   color: var(--gray-400);
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   max-width: 100%;
-  text-wrap: pretty;
   margin-bottom: 26px;
 }
 
@@ -994,8 +993,7 @@ main {
   color: var(--gray-500);
   line-height: 1.85;
   margin-top: 14px;
-  letter-spacing: .3px;
-  text-wrap: pretty;
+  letter-spacing: 0.4px;
 }
 
 .co-more {
@@ -1211,9 +1209,9 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-700);
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   margin-bottom: 20px;
-  text-align: justify;
+  text-align: left;
 }
 
 .home-about-body p:last-child {
@@ -1546,7 +1544,7 @@ main {
   color: var(--gray-600);
   letter-spacing: 0.4px;
   margin: 0;
-  text-align: justify;
+  text-align: left;
 }
 
 .csh-sub b {
@@ -1562,7 +1560,7 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--ink);
-  text-align: justify;
+  text-align: left;
 }
 
 @media (max-width: 820px) {
@@ -1701,9 +1699,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-700);
-  letter-spacing: .4px;
-  text-wrap: pretty;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
   margin-bottom: 18px;
 }
 
@@ -1854,9 +1851,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-700);
-  letter-spacing: .3px;
-  text-wrap: pretty;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
   margin-bottom: 16px;
 }
 
@@ -1892,8 +1888,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-700);
-  letter-spacing: .3px;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
 }
 
 .hl-list li b {
@@ -2048,7 +2044,7 @@ main {
   font-size: 16px;
   line-height: 1.8;
   color: var(--gray-500);
-  letter-spacing: .3px;
+  letter-spacing: 0.4px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -2238,8 +2234,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-600);
-  letter-spacing: .3px;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
 }
 
 /* ==========================================================================
@@ -2267,10 +2263,9 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-700);
-  letter-spacing: .4px;
-  text-wrap: pretty;
+  letter-spacing: 0.4px;
   margin-bottom: 20px;
-  text-align: justify;
+  text-align: left;
 }
 
 .vision-body p:last-child {
@@ -2490,7 +2485,7 @@ main {
   color: var(--gray-700);
   letter-spacing: 0.4px;
   margin-bottom: 22px;
-  text-align: justify;
+  text-align: left;
 }
 
 .about-edu-body p:last-child {
@@ -2781,9 +2776,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--gray-600);
-  letter-spacing: .3px;
-  text-wrap: pretty;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
   margin: 0;
 }
 
@@ -2929,9 +2923,8 @@ main {
   font-size: 16px;
   line-height: 1.85;
   color: var(--text-on-dark);
-  letter-spacing: .3px;
-  text-wrap: pretty;
-  text-align: justify;
+  letter-spacing: 0.4px;
+  text-align: left;
 }
 
 .p-text.intro {
@@ -3016,7 +3009,7 @@ main {
   font-size: 16px;
   line-height: 1.8;
   color: var(--gray-700);
-  letter-spacing: .3px;
+  letter-spacing: 0.4px;
 }
 
 .tl-partner {
@@ -3053,7 +3046,7 @@ main {
   font-size: 16px;
   line-height: 1.6;
   color: var(--gray-700);
-  letter-spacing: .3px;
+  letter-spacing: 0.4px;
 }
 
 .tl-list li::before {
