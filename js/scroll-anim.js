@@ -1,0 +1,179 @@
+(function () {
+  function initScrollAnim() {
+    var elements = document.querySelectorAll(".scroll-anim");
+    if (!elements.length) return;
+
+    function reveal(el) {
+      if (el.dataset.saDone === "1") return;
+      el.dataset.saDone = "1";
+      el.classList.remove("sa-pending");
+      var animClass = el.getAttribute("data-anim") || "animate__fadeInUp";
+      var delay = el.getAttribute("data-delay");
+      if (delay) {
+        el.style.animationDelay = delay;
+      }
+      el.classList.add("animate__animated", animClass);
+      el.style.opacity = "1";
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach(function (el) {
+        el.classList.remove("sa-pending");
+        el.style.opacity = "1";
+      });
+      initStatCounters();
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+
+    elements.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh + 60) {
+        // 已在畫面內：直接播放動畫
+        reveal(el);
+      } else {
+        // 在畫面下方：捲動到時再播放
+        el.classList.add("sa-pending");
+        observer.observe(el);
+      }
+    });
+
+    // 捲動時再檢查一次，補上 observer 沒觸發的元素
+    var scrollCheckTimer = null;
+    function checkVisibleOnScroll() {
+      var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var remaining = 0;
+      elements.forEach(function (el) {
+        if (el.dataset.saDone === "1") return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < curVh + 100) {
+          reveal(el);
+          observer.unobserve(el);
+        } else {
+          remaining++;
+        }
+      });
+      if (remaining === 0) {
+        window.removeEventListener("scroll", onScroll);
+      }
+    }
+
+    function onScroll() {
+      if (scrollCheckTimer) return;
+      scrollCheckTimer = setTimeout(function () {
+        scrollCheckTimer = null;
+        checkVisibleOnScroll();
+      }, 120);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // 1.5 秒後顯示所有尚未觸發的元素
+    setTimeout(function () {
+      elements.forEach(function (el) {
+        if (el.dataset.saDone !== "1") {
+          el.classList.remove("sa-pending");
+          el.style.opacity = "1";
+          el.dataset.saDone = "1";
+          observer.unobserve(el);
+        }
+      });
+      window.removeEventListener("scroll", onScroll);
+    }, 1500);
+
+    initStatCounters();
+  }
+
+  function initStatCounters() {
+    var statsWrap = document.querySelector(".ph-stats");
+    var countEls = document.querySelectorAll("[data-count-to]");
+    var charSeqEls = document.querySelectorAll("[data-char-seq]");
+    if (!countEls.length && !charSeqEls.length) return;
+
+    function runCounter(el, delayMs) {
+      var target = parseInt(el.getAttribute("data-count-to"), 10) || 0;
+      var suffix = el.getAttribute("data-count-suffix") || "";
+      var item = el.closest(".ph-stat-item");
+      var stepInterval = target > 8 ? 115 : 150;
+
+      setTimeout(function () {
+        var current = 1;
+        el.textContent = current + suffix;
+
+        var timer = setInterval(function () {
+          current += 1;
+          if (current <= target) {
+            el.textContent = current + suffix;
+            el.classList.remove("stat-tick");
+            void el.offsetWidth;
+            el.classList.add("stat-tick");
+          }
+          if (current >= target) {
+            clearInterval(timer);
+            el.textContent = target + suffix;
+            if (item) item.classList.add("stat-done");
+          }
+        }, stepInterval);
+      }, delayMs);
+    }
+
+    function runCharSeq(el, delayMs) {
+      var chars = el.querySelectorAll(".stat-ch");
+      var item = el.closest(".ph-stat-item");
+      setTimeout(function () {
+        chars.forEach(function (ch, idx) {
+          setTimeout(function () {
+            ch.classList.add("show");
+            if (idx === chars.length - 1 && item) {
+              item.classList.add("stat-done");
+            }
+          }, idx * 260);
+        });
+      }, delayMs);
+    }
+
+    var started = false;
+    function startAllStats() {
+      if (started) return;
+      started = true;
+
+      countEls.forEach(function (el, idx) {
+        runCounter(el, 80 + idx * 140);
+      });
+
+      charSeqEls.forEach(function (el) {
+        runCharSeq(el, 280);
+      });
+    }
+
+    // .ph-stats 進場動畫結束後，開始數字動畫
+    if (statsWrap) {
+      statsWrap.addEventListener("animationend", function onEnd(e) {
+        if (e.target === statsWrap) {
+          statsWrap.removeEventListener("animationend", onEnd);
+          startAllStats();
+        }
+      });
+      // animationend 未觸發時，由計時器啟動
+      setTimeout(startAllStats, 1450);
+    } else {
+      startAllStats();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollAnim);
+  } else {
+    initScrollAnim();
+  }
+})();

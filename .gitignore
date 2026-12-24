@@ -1,0 +1,7 @@
+給檔資料/
+screenshots/
+*.zip
+*.fig
+.DS_Store
+Thumbs.db
+
